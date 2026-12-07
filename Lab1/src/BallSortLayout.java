@@ -90,8 +90,6 @@ class BallSortLayout implements Ilayout {
     public double getH() {
         return 0.0;
     }
-    
-
 
     // inverter  a ordem dos tubos
     /* public String tString(){
@@ -102,6 +100,8 @@ class BallSortLayout implements Ilayout {
     }
     return sb.toString();
 } */
+
+    
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
