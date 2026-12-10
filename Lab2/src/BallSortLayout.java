@@ -2,13 +2,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 class BallSortLayout implements Ilayout {
-    private final int height;
-    private final int tubes;
-    private final char[][] tube;
-    private final int[] size;
+    private final int height; // capacidade de cada tubo
+    private final int tubes; // número de tubos
+    private final char[][] tube; // bola na posição p do tubo t (0 = topo)
+    private final int[] size; // número de bolas no tubo t
 
 
-    public BallSortLayout(String str) {
+    public BallSortLayout(String str) { // construtor a partir de uma string
         String[] lines = str.split("\n");
         height = lines.length;
         tubes = lines[0].split(" ").length;
@@ -31,11 +31,13 @@ class BallSortLayout implements Ilayout {
     private BallSortLayout(BallSortLayout o) {
         height = o.height;
         tubes = o.tubes;
-        size = o.size.clone();
-        tube = new char[tubes][];
+        size = o.size.clone(); // clone do array de tamanhos, é necessário para não partilhar o mesmo array entre layouts diferentes
+        tube = new char[tubes][]; // clone do array de tubos, cada tubo é um array de chars
         for (int t = 0; t < tubes; t++) tube[t] = o.tube[t].clone();
     }
 
+
+    // se o movimento for valido, é criado um filho com o movimento aplicado, caso contrário não é criado nenhum filho
     @Override
     public List<Ilayout> children() {
         List<Ilayout> sucs = new ArrayList<>();
@@ -57,32 +59,37 @@ class BallSortLayout implements Ilayout {
     }
 
 
+    // percorre todos os tubos e verifica se cada tubo está vazio ou cheio com bolas do mesmo tipo
     @Override
     public boolean isGoal(Ilayout l) {
         for (int t = 0; t < tubes; t++) {
             if (size[t] == 0) continue;
             if (size[t] != height) return false;
-            for (int p = 1; p < height; p++)
-                if (tube[t][p] != tube[t][0]) return false;
+            for (int p = 1; p < height; p++) // começa da posição 1, pois a posição 0 é a primeira bola
+                if (tube[t][p] != tube[t][0]) return false; // se alguma bola for diferente da primeira, não é objetivo
         }
         return true;
     }
 
     @Override
-    public double getK() {
+    public double getK() { // custo do movimento, neste caso é sempre 1, pois cada movimento tem o mesmo custo
         return 1.0;
     }
 
+
+    // contar o num minimo de bolas que tem de ser movidas para que cada tubo tenha bolas do mesmo tipo
+    //euristica
     @Override
     public double getH() {
+        
         int[] sum = new int[128], max = new int[128];
         int h = 0;
         for (int t = 0; t < tubes; t++) {
             if (size[t] == 0) continue;
-            char c = tube[t][0];
+            char c = tube[t][0]; // cor da primeira bola do tubo
             int p = 1;
             while (p < size[t] && tube[t][p] == c) p++;
-            h += size[t] - p;
+            h += size[t] - p; // as bolas que não são da mesma cor da primeira bola do tubo têm de ser movidas
             sum[c] += p;
             if (p > max[c]) max[c] = p;
         }
@@ -90,6 +97,8 @@ class BallSortLayout implements Ilayout {
         return h;
     }
 
+
+    // faz o inverso do construtor, ou seja, cria uma string a partir do layout, para poder ser usado no construtor novamente
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
@@ -128,3 +137,54 @@ class BallSortLayout implements Ilayout {
         return h;
     }
 }
+
+
+
+
+// imprimir uma cor especifica
+    /* 
+    public void printcor (char c){
+        for ( int t=0; t<tubes; t++){
+            for (int p=0; p<size[t]; p++){
+                if (tube[t] [p]==c) {
+                    System.out.println("tubo" + t);
+                    
+                }
+            }
+        }
+    } */
+
+
+
+    //numero maximo de tubos vazios, por ex, em 3 tubos, so imprime o que tiver maior
+   /* public void printemptytubesmax () {
+        int max=0;
+        for ( int t=0; t<tubes; t++) {
+            if (size[t]==0) max++;
+        }
+        System.out.println("numero maximo de tubos vazios: " + max);
+    } */
+
+
+    // imprimir uma cor especifica 
+    /*public void printTubesEWithColor (char c){
+        for (int t=0; t< tubes; t++){
+            for (int p=0; p<size[t]; p++){
+                if (tube[t] [p]== c) {
+                    System.out.println("tubo" + t);
+                    
+                }
+            }
+        }
+    }*/
+
+
+    //mudar ordem dos tubos
+    /*public void trocartubes( int t1, int t2) {
+        char[] temp = tube[t1];
+        tube[t1] = tube[t2];
+        tube[t2] = temp;
+        int tempSize = size[t1];
+        size[t1] = size[t2];
+        size[t2] = tempSize;
+    }*/

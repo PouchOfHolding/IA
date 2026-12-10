@@ -27,12 +27,15 @@ class BallSortLayout implements Ilayout {
         }
     }
 
+ 
+
     //se eu quiser imprimir um tudo em especifico, crio novo metodo
     //public String TubeToString(int t) {
         //StringBuilder sb= new StringBuilder();//cria um StringBuilder para acumular os caracteres do tubo
         //for (int p=0; p<size [t];p++) sb.append(tube[t][p]); //percorre o tubo e adiciona os caracteres ao StringBuilder
         //return sb.toString(); //retorna a string acumulada
     //}
+
 
     //indice onde está uma cor em especifico
     /**public void printIndex (char c){

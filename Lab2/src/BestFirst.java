@@ -1,15 +1,15 @@
 import java.util.*;
 
 class BestFirst {
-    protected Queue<State> abertos;
-    private Map<Ilayout, State> fechados;
-    private State actual;
-    private Ilayout objective;
+    protected Queue<State> abertos; // fila de prioridade de estados abertos
+    private Map<Ilayout, State> fechados; // mapa de estados fechados, para evitar ciclos
+    private State actual; // estado atual
+    private Ilayout objective;// layout objetivo
 
     static class State {
-        private Ilayout layout;
-        private State father;
-        private double g, h;
+        private Ilayout layout; // estado do puzzle
+        private State father; // o estado pai, para poder reconstruir o caminho da solução
+        private double g, h; // g = custo do caminho até este estado, h = heurística deste estado
 
         public State(Ilayout l, State n) {
             layout = l;
