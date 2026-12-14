@@ -14,6 +14,14 @@ public class Main {
                 throw new IllegalArgumentException();
             configuration.append(line).append('\n');
         }
+         
+        
+        /*BallSortLayout inicial = new BallSortLayout(configuration.toString());
+            for (Ilayout filho : inicial.children()) {
+                IO.println(filho);
+            }*/
+        
+
         BestFirst s = new BestFirst();
         Iterator<BestFirst.State> it =
                 s.solve(new BallSortLayout(configuration.toString()), null);
@@ -21,6 +29,10 @@ public class Main {
         else while (it.hasNext()) {
             BestFirst.State i = it.next();
             if (!it.hasNext()) IO.println((int) i.getG());
+            //imprimir filhos do estado final
+            /*for (Ilayout filho : i.layout.children()) {
+                IO.println(filho);
+            }*/
         }
         sc.close();
     }

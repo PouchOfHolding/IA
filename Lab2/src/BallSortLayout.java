@@ -27,7 +27,6 @@ class BallSortLayout implements Ilayout {
         }
     }
 
-
     private BallSortLayout(BallSortLayout o) {
         height = o.height;
         tubes = o.tubes;
@@ -35,6 +34,8 @@ class BallSortLayout implements Ilayout {
         tube = new char[tubes][]; // clone do array de tubos, cada tubo é um array de chars
         for (int t = 0; t < tubes; t++) tube[t] = o.tube[t].clone();
     }
+
+    
 
 
     // se o movimento for valido, é criado um filho com o movimento aplicado, caso contrário não é criado nenhum filho
@@ -112,9 +113,9 @@ class BallSortLayout implements Ilayout {
         }
         return sb.toString();
     }
-
+     
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(Object o) { // compara se dois layouts são iguais, ou seja, se têm o mesmo número de tubos e bolas na mesma posição
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         BallSortLayout that = (BallSortLayout) o;
@@ -141,6 +142,21 @@ class BallSortLayout implements Ilayout {
 
 
 
+
+
+
+
+
+
+
+
+//retornar topo
+/*
+public char gettop (int t) {
+    if (size[t]==0) return 'E';
+    return tube[t][size[t]-1];
+}*/
+
 // imprimir uma cor especifica
     /* 
     public void printcor (char c){
@@ -164,6 +180,7 @@ class BallSortLayout implements Ilayout {
         }
         System.out.println("numero maximo de tubos vazios: " + max);
     } */
+
 
 
     // imprimir uma cor especifica 
