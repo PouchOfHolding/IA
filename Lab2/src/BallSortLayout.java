@@ -128,6 +128,37 @@ class BallSortLayout implements Ilayout {
         return true;
     }
 
+    /** Devolve um novo layout com a ordem dos tubos invertida (da direita para a esquerda). */
+    public BallSortLayout inverterTubos() {
+        BallSortLayout inv = new BallSortLayout(this);
+        for (int i = 0, j = tubes - 1; i < j; i++, j--) {
+            char[] tmpTube = inv.tube[i];
+            inv.tube[i] = inv.tube[j];
+            inv.tube[j] = tmpTube;
+
+            int tmpSize = inv.size[i];
+            inv.size[i] = inv.size[j];
+            inv.size[j] = tmpSize;
+        }
+        return inv;
+    }
+
+    /** Imprime os tubos e posições onde aparece a cor c. */
+    public void printcor(char c) {
+        boolean encontrada = false;
+        for (int t = 0; t < tubes; t++) {
+            for (int p = 0; p < size[t]; p++) {
+                if (tube[t][p] == c) {
+                    System.out.println("tubo " + t + ", pos " + p);
+                    encontrada = true;
+                }
+            }
+        }
+        if (!encontrada) {
+            System.out.println("Cor '" + c + "' não encontrada.");
+        }
+    }
+
     @Override
     public int hashCode() {
         int h = 1;
@@ -157,18 +188,7 @@ public char gettop (int t) {
     return tube[t][size[t]-1];
 }*/
 
-// imprimir uma cor especifica
-    /* 
-    public void printcor (char c){
-        for ( int t=0; t<tubes; t++){
-            for (int p=0; p<size[t]; p++){
-                if (tube[t] [p]==c) {
-                    System.out.println("tubo" + t);
-                    
-                }
-            }
-        }
-    } */
+
 
 
 
@@ -182,26 +202,3 @@ public char gettop (int t) {
     } */
 
 
-
-    // imprimir uma cor especifica 
-    /*public void printTubesEWithColor (char c){
-        for (int t=0; t< tubes; t++){
-            for (int p=0; p<size[t]; p++){
-                if (tube[t] [p]== c) {
-                    System.out.println("tubo" + t);
-                    
-                }
-            }
-        }
-    }*/
-
-
-    //mudar ordem dos tubos
-    /*public void trocartubes( int t1, int t2) {
-        char[] temp = tube[t1];
-        tube[t1] = tube[t2];
-        tube[t2] = temp;
-        int tempSize = size[t1];
-        size[t1] = size[t2];
-        size[t2] = tempSize;
-    }*/
