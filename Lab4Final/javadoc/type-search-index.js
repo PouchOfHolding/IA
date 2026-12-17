@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html","k":"18"},{"p":"<Unnamed>","l":"Augmentation"},{"p":"<Unnamed>","l":"CsvUtils"},{"p":"<Unnamed>","l":"Augmentation.Dataset"},{"p":"<Unnamed>","l":"Demo"},{"p":"<Unnamed>","l":"Lab4"},{"p":"<Unnamed>","l":"Perceptron"}];updateSearchResults();

@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html","k":"18"},{"p":"<Unnamed>","l":"Board"},{"p":"<Unnamed>","l":"BoardTest"},{"p":"<Unnamed>","l":"Console"},{"p":"<Unnamed>","l":"MCTSAgent"},{"p":"<Unnamed>","l":"MCTSAgentTest"},{"p":"<Unnamed>","l":"XAgent"}];updateSearchResults();
